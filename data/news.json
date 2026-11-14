@@ -2,6 +2,12 @@
   "schemaVersion": 1,
   "news": [
     {
+      "date": "2026-11-14",
+      "title": "Paper Accepted to EACL 2027 (Findings)",
+      "type": "publication",
+      "content": "Our paper \"Revisiting Observation Reduction for Web Agents: Comprehensive Evaluation with a Lightweight Framework\" has been accepted to EACL 2027 (Findings)."
+    },
+    {
       "date": "2026-10-26",
       "title": "Invited Tutorial on Thinking Systems at IBIS 2026",
       "type": "talk",

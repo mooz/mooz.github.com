@@ -3,6 +3,39 @@
   "versionPolicy": "latest-per-paper",
   "publications": [
     {
+      "id": "2026-05-revisiting-observation-reduction-for-web-agents@2026-11-14",
+      "paperId": "2026-05-revisiting-observation-reduction-for-web-agents",
+      "versionDate": "2026-11-14",
+      "title": "Revisiting Observation Reduction for Web Agents: Comprehensive Evaluation with a Lightweight Framework",
+      "authors": [
+        "Masafumi Enomoto",
+        "Ryoma Obara",
+        "Haochen Zhang",
+        "Masafumi Oyamada"
+      ],
+      "year": 2027,
+      "venue": "EACL (Findings)",
+      "type": "conference",
+      "tags": [
+        "Evaluation",
+        "Agent Systems"
+      ],
+      "doi": "10.48550/arXiv.2605.29397",
+      "url": "https://arxiv.org/abs/2605.29397",
+      "abstract": "HTML observations in LLM-based web agents are extremely long, and while many reduction methods have been proposed, it remains unclear which methods reduce overall agent latency while maintaining performance. The main obstacle is the high cost of end-to-end evaluation: in our experiments, evaluating 11 methods across 32 configurations on 33 tasks of WorkArena L1 required 232.4 cumulative hours.\nTo address this, we propose a lightweight evaluation framework based on the Minimal Failure Set (MFS), the minimal set of HTML elements whose removal causes task failure. We define coverage as the fraction of instances in which a reduction method fully retains the MFS, which serves as a proxy metric that requires neither web access nor LLM inference. We validate that coverage strongly correlates with end-to-end success rate, with over 100x speedup in cumulative evaluation time on both benchmarks.\nUsing this framework, we find that extractive HTML reduction methods require either high computation cost or domain-specific optimization to reduce agent latency while maintaining performance. Building on this, we optimize a pruning program on MFS training data, achieving 2.2x faster per-step latency on WorkArena L1 while retaining 84% of the original success rate, and 3.1x faster on WebLinx while retaining 89%.",
+      "highlight": {
+        "kicker": "Fast Signals for Web-Agent Evaluation",
+        "summary": "End-to-end web-agent evaluation can take hundreds of hours. Minimal Failure Sets turn it into a lightweight coverage question: does a shortened HTML observation keep the elements that actually make the task succeed?",
+        "takeaways": [
+          "Coverage strongly tracks success rate on WorkArena L1 and WebLinx.",
+          "The proxy avoids live web access and LLM inference.",
+          "WorkArena L1 evaluation drops from 232.4 hours to 48.2 minutes."
+        ],
+        "imageCaption": "Coverage aligns closely with end-to-end success while requiring far less evaluation time.",
+        "image": "/publications/highlights/2026-05-revisiting-observation-reduction-for-web-agents/2026-11-14/000.jpg"
+      }
+    },
+    {
       "id": "2026-10-thinking-systems@2026-10-26",
       "paperId": "2026-10-thinking-systems",
       "versionDate": "2026-10-26",
@@ -124,39 +157,6 @@
         ],
         "imageCaption": "Optimal regions shift from monolingual single-stage to multilingual two-stage training as target-corpus size becomes smaller relative to compute.",
         "image": "/publications/highlights/2024-10-low-resource-lm-training/2026-06-01/000.jpg"
-      }
-    },
-    {
-      "id": "2026-05-revisiting-observation-reduction-for-web-agents@2026-05-28",
-      "paperId": "2026-05-revisiting-observation-reduction-for-web-agents",
-      "versionDate": "2026-05-28",
-      "title": "Revisiting Observation Reduction for Web Agents: Comprehensive Evaluation with a Lightweight Framework",
-      "authors": [
-        "Masafumi Enomoto",
-        "Ryoma Obara",
-        "Haochen Zhang",
-        "Masafumi Oyamada"
-      ],
-      "year": 2026,
-      "venue": "CoRR",
-      "type": "preprint",
-      "tags": [
-        "Evaluation",
-        "Agent Systems"
-      ],
-      "doi": "10.48550/arXiv.2605.29397",
-      "url": "https://arxiv.org/abs/2605.29397",
-      "abstract": "HTML observations in LLM-based web agents are extremely long, and while many reduction methods have been proposed, it remains unclear which methods reduce overall agent latency while maintaining performance. The main obstacle is the high cost of end-to-end evaluation: in our experiments, evaluating 11 methods across 32 configurations on 33 tasks of WorkArena L1 required 232.4 cumulative hours.\nTo address this, we propose a lightweight evaluation framework based on the Minimal Failure Set (MFS), the minimal set of HTML elements whose removal causes task failure. We define coverage as the fraction of instances in which a reduction method fully retains the MFS, which serves as a proxy metric that requires neither web access nor LLM inference. We validate that coverage strongly correlates with end-to-end success rate, with over 100x speedup in cumulative evaluation time on both benchmarks.\nUsing this framework, we find that extractive HTML reduction methods require either high computation cost or domain-specific optimization to reduce agent latency while maintaining performance. Building on this, we optimize a pruning program on MFS training data, achieving 2.2x faster per-step latency on WorkArena L1 while retaining 84% of the original success rate, and 3.1x faster on WebLinx while retaining 89%.",
-      "highlight": {
-        "kicker": "Fast Signals for Web-Agent Evaluation",
-        "summary": "End-to-end web-agent evaluation can take hundreds of hours. Minimal Failure Sets turn it into a lightweight coverage question: does a shortened HTML observation keep the elements that actually make the task succeed?",
-        "takeaways": [
-          "Coverage strongly tracks success rate on WorkArena L1 and WebLinx.",
-          "The proxy avoids live web access and LLM inference.",
-          "WorkArena L1 evaluation drops from 232.4 hours to 48.2 minutes."
-        ],
-        "imageCaption": "Coverage aligns closely with end-to-end success while requiring far less evaluation time.",
-        "image": "/publications/highlights/2026-05-revisiting-observation-reduction-for-web-agents/2026-05-28/000.jpg"
       }
     },
     {
