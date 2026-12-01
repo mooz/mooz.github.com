@@ -3,6 +3,40 @@
   "versionPolicy": "latest-per-paper",
   "publications": [
     {
+      "id": "2026-11-pitfalls-of-dependency-ready-decoding-for-masked-diffusion-language-models@2026-11-26",
+      "paperId": "2026-11-pitfalls-of-dependency-ready-decoding-for-masked-diffusion-language-models",
+      "versionDate": "2026-11-26",
+      "title": "Pitfalls of Dependency-Ready Decoding for Masked Diffusion Language Models",
+      "authors": [
+        "Lina Berrayana",
+        "Christopher Malon",
+        "Yoichi Ishibashi",
+        "Taichi Aida",
+        "Masafumi Oyamada"
+      ],
+      "year": 2026,
+      "venue": "CoRR",
+      "type": "preprint",
+      "tags": [
+        "Inference & Reasoning",
+        "Evaluation"
+      ],
+      "doi": "10.48550/arXiv.2611.33823",
+      "url": "https://arxiv.org/abs/2611.33823",
+      "abstract": "Masked diffusion models (MDMs) have shown strong performance on structured reasoning tasks such as Sudoku, Trip Planning, and Countdown. MDMs introduce a freedom in the order in which tokens may be unmasked, and to exercise this freedom for good accuracy, early decoding strategies relied on signals of confidence or the downstream impact of decoding a token. However, simple examples seem to illustrate that resolving a token's dependencies before unmasking it should be important. Therefore, we examine whether this principle, which we call dependency-ready decoding, would contribute to better accuracy, from a practical and a theoretical perspective. We examine a recent decoder that implements dependency-readiness through attention, and generally find that when it performs better than confidence-based or future utility baselines, its decoding order collapses to left-to-right decoding. For theoretical analysis, we establish a definition of dependency without resorting to attention, measured by an information-theoretic score of how much revealing a single masked token (or a set) would shift the model's prediction for another. We prove that when the margin is large relative to this score, no such revelation can change the top prediction. These findings leave only a narrow scope for future dependency-ready decoders: their potential benefit is limited to positions with margins smaller than the information-theoretic sensitivity, and reliance on attention should be questioned.",
+      "highlight": {
+        "kicker": "When Attention Falls Back to Reading Order",
+        "summary": "Can attention tell a masked diffusion model which blank is ready to fill? A recently proposed decoding strategy uses attention to prioritize blanks whose dependencies appear resolved. Yet with first-layer attention, it followed almost exactly left-to-right order across seven benchmarks, and a simple reading-order baseline matched its strongest results.",
+        "takeaways": [
+          "The rule stayed near left-to-right order on LLaDA and Dream across all seven benchmarks, including Sudoku, where dependencies are not ordered left to right.",
+          "Blocking premature end markers raised Dream’s maximum-probability score on GSM8K from 37.83% to 80.59%, nearly matching the first-layer attention-based decoder at 81.05%.",
+          "If the gap between the top two guesses exceeds a bound on their sensitivity to missing context, revealing any one correct hidden token cannot change the top guess; measuring that bound requires the hidden token values."
+        ],
+        "imageCaption": "Left: LLaDA; right: Dream. Zero means left-to-right order. The first-layer attention-based decoder (top two rows) stays near zero across all tasks; using later layers produces larger departures on several Dream tasks.",
+        "image": "/publications/highlights/2026-11-pitfalls-of-dependency-ready-decoding-for-masked-diffusion-language-models/2026-11-26/004.jpg"
+      }
+    },
+    {
       "id": "2026-05-revisiting-observation-reduction-for-web-agents@2026-11-14",
       "paperId": "2026-05-revisiting-observation-reduction-for-web-agents",
       "versionDate": "2026-11-14",
@@ -49,6 +83,7 @@
       "tags": [
         "Agent Systems",
         "Test-Time Scaling",
+        "Inference & Reasoning",
         "Self-Improvement & Discovery"
       ],
       "titleLanguage": "ja",
@@ -111,7 +146,8 @@
       "venue": "NeurIPS",
       "type": "conference",
       "tags": [
-        "Test-Time Scaling"
+        "Test-Time Scaling",
+        "Inference & Reasoning"
       ],
       "doi": "10.48550/arXiv.2610.19362",
       "url": "https://arxiv.org/abs/2610.19362",
@@ -142,7 +178,7 @@
       "venue": "EMNLP (Findings)",
       "type": "conference",
       "tags": [
-        "LLM Training"
+        "Training"
       ],
       "doi": "10.48550/arXiv.2410.12325",
       "url": "https://arxiv.org/abs/2410.12325",
@@ -301,7 +337,8 @@
       "venue": "ICLR",
       "type": "conference",
       "tags": [
-        "Test-Time Scaling"
+        "Test-Time Scaling",
+        "Inference & Reasoning"
       ],
       "doi": "10.48550/arXiv.2509.21091",
       "url": "https://arxiv.org/abs/2509.21091",
@@ -372,7 +409,8 @@
       "venue": "NeurIPS",
       "type": "conference",
       "tags": [
-        "Test-Time Scaling"
+        "Test-Time Scaling",
+        "Inference & Reasoning"
       ],
       "doi": "10.48550/arXiv.2502.16706",
       "abstract": "Inference scaling methods for LLMs often rely on decomposing problems into steps (or groups of tokens), followed by sampling and selecting the best next steps. However, these steps and their sizes are often predetermined or manually designed based on domain knowledge. We propose dynamic decomposition, a method that adaptively and automatically partitions solution and reasoning traces into manageable steps during inference. By more effectively allocating compute -- particularly through subdividing challenging steps and prioritizing their sampling -- dynamic decomposition significantly improves inference efficiency. Experiments on benchmarks such as APPS, MATH, and LiveCodeBench demonstrate that dynamic decomposition outperforms static approaches, including token-level, sentence-level, and single-step decompositions, reducing the pass@10 error rate by 5.0%, 6.7%, and 10.5% respectively. These findings highlight the potential of dynamic decomposition to improve a wide range of inference scaling techniques.",
@@ -404,7 +442,7 @@
       "tags": [
         "Self-Improvement & Discovery",
         "Agent Systems",
-        "LLM Training"
+        "Training"
       ],
       "doi": "10.48550/arXiv.2505.21963",
       "abstract": "Large Language Models (LLMs) have demonstrated exceptional performance across a wide range of tasks. To further tailor LLMs to specific domains or applications, post-training techniques such as Supervised Fine-Tuning (SFT), Preference Learning, and model merging are commonly employed. While each of these methods has been extensively studied in isolation, the automated construction of complete post-training pipelines remains an underexplored area. Existing approaches typically rely on manual design or focus narrowly on optimizing individual components, such as data ordering or merging strategies. In this work, we introduce LaMDAgent (short for Language Model Developing Agent), a novel framework that autonomously constructs and optimizes full post-training pipelines through the use of LLM-based agents. LaMDAgent systematically explores diverse model generation techniques, datasets, and hyperparameter configurations, leveraging task-based feedback to discover high-performing pipelines with minimal human intervention. Our experiments show that LaMDAgent improves tool-use accuracy by 9.0 points while preserving instruction-following capabilities. Moreover, it uncovers effective post-training strategies that are often overlooked by conventional human-driven exploration. We further analyze the impact of data and model size scaling to reduce computational costs on the exploration, finding that model size scalings introduces new challenges, whereas scaling data size enables cost-effective pipeline discovery.",
@@ -476,7 +514,7 @@
       "type": "conference",
       "tags": [
         "Retrieval & RAG",
-        "LLM Training"
+        "Training"
       ],
       "doi": "10.48550/arXiv.2504.05317",
       "abstract": "Question Answering (QA) accounts for a significant portion of LLM usage \"in the wild\". However, LLMs sometimes produce false or misleading responses, also known as \"hallucinations\". Therefore, grounding the generated answers in contextually provided information -- i.e., providing evidence for the generated text -- is paramount for LLMs' trustworthiness. Providing this information is the task of context attribution. In this paper, we systematically study LLM-based approaches for this task, namely we investigate (i) zero-shot inference, (ii) LLM ensembling, and (iii) fine-tuning of small LMs on synthetic data generated by larger LLMs. Our key contribution is SynQA: a novel generative strategy for synthesizing context attribution data. Given selected context sentences, an LLM generates QA pairs that are supported by these sentences. This leverages LLMs' natural strengths in text generation while ensuring clear attribution paths in the synthetic training data. We show that the attribution data synthesized via SynQA is highly effective for fine-tuning small LMs for context attribution in different QA tasks and domains. Finally, with a user study, we validate the usefulness of small LMs (fine-tuned on synthetic data from SynQA) in context attribution for QA.",
@@ -566,7 +604,7 @@
       "venue": "CoRR",
       "type": "preprint",
       "tags": [
-        "LLM Training"
+        "Training"
       ],
       "doi": "10.48550/arXiv.2505.10182",
       "abstract": "Large Language Models (LLMs) have demonstrated significant improvements in reasoning capabilities through supervised fine-tuning and reinforcement learning. However, when training reasoning models, these approaches are primarily applicable to specific domains such as mathematics and programming, which imposes fundamental constraints on the breadth and scalability of training data. In contrast, continual pretraining (CPT) offers the advantage of not requiring task-specific signals. Nevertheless, how to effectively synthesize training data for reasoning and how such data affect a wide range of domains remain largely unexplored. This study provides a detailed evaluation of Reasoning CPT, a form of CPT that uses synthetic data to reconstruct the hidden thought processes underlying texts, based on the premise that texts are the result of the author's thinking process. Specifically, we apply Reasoning CPT to Gemma2-9B using synthetic data with hidden thoughts derived from STEM and Law corpora, and compare it to standard CPT on the MMLU benchmark. Our analysis reveals that Reasoning CPT consistently improves performance across all evaluated domains. Notably, reasoning skills acquired in one domain transfer effectively to others; the performance gap with conventional methods widens as problem difficulty increases, with gains of up to 8 points on the most challenging problems. Furthermore, models trained with hidden thoughts learn to adjust the depth of their reasoning according to problem difficulty.",
@@ -635,7 +673,7 @@
       "type": "conference",
       "tags": [
         "Self-Improvement & Discovery",
-        "LLM Training"
+        "Training"
       ],
       "url": "https://arxiv.org/abs/2410.15639",
       "abstract": "Large Language Models (LLMs) have achieved remarkable capabilities, yet their improvement methods remain fundamentally constrained by human design. We present Self-Developing, a framework that enables LLMs to autonomously discover, implement, and refine their own improvement algorithms. Our approach employs an iterative cycle where a seed model generates algorithmic candidates as executable code, evaluates their effectiveness, and uses Direct Preference Optimization to recursively improve increasingly sophisticated improvement strategies. We demonstrate this framework through model merging, a practical technique for combining specialized models. Self-Developing successfully discovered novel merging algorithms that outperform existing human-designed algorithms. On mathematical reasoning benchmarks, the autonomously discovered algorithms improve the seed model's GSM8k performance by 6% and exceed human-designed approaches like Task Arithmetic by 4.3%. Remarkably, these algorithms exhibit strong generalization, achieving 7.4% gains on out-of-domain models without re-optimization. Our findings demonstrate that LLMs can transcend their training to invent genuinely novel optimization techniques. This capability represents a crucial step toward a new era where LLMs not only solve problems but autonomously develop the methodologies for their own advancement.",
@@ -666,7 +704,7 @@
       "type": "conference",
       "tags": [
         "Data & Knowledge",
-        "LLM Training"
+        "Training"
       ],
       "url": "https://dblp.org/rec/conf/emnlp/ZhangD0O24.html",
       "abstract": "This paper explores the utilization of LLMs for data preprocessing (DP), a crucial step in the data mining pipeline that transforms raw data into a clean format. We instruction-tune local LLMs as universal DP task solvers that operate on a local, single, and low-priced GPU, ensuring data security and enabling further customization. We select a collection of datasets across four representative DP tasks and construct instruction data using data configuration, knowledge injection, and reasoning data distillation techniques tailored to DP. By tuning Mistral-7B, Llama 3-8B, and OpenOrca-Platypus2-13B, our models, Jellyfish-7B/8B/13B, deliver competitiveness compared to GPT-3.5/4 models and strong generalizability to unseen tasks while barely compromising the base models' abilities in NLP tasks. Meanwhile, Jellyfish offers enhanced reasoning capabilities compared to GPT-3.5. Our models are available at: https://huggingface.co/NECOUDBFM/Jellyfish. Our instruction dataset is available at: https://huggingface.co/datasets/NECOUDBFM/Jellyfish-Instruct",
@@ -848,7 +886,7 @@
       "type": "preprint",
       "tags": [
         "Data & Knowledge",
-        "LLM Training"
+        "Training"
       ],
       "doi": "10.48550/arXiv.2312.01678",
       "abstract": "This paper explores the utilization of LLMs for data preprocessing (DP), a crucial step in the data mining pipeline that transforms raw data into a clean format conducive to easy processing. Whereas the use of LLMs has sparked interest in devising universal solutions to DP, recent initiatives in this domain typically rely on GPT APIs, raising inevitable data breach concerns. Unlike these approaches, we consider instruction-tuning local LLMs (7 -- 13B models) as universal DP task solvers that operate on a local, single, and low-priced GPU, ensuring data security and enabling further customization. We select a collection of datasets across four representative DP tasks and construct instruction tuning data using data configuration, knowledge injection, and reasoning data distillation techniques tailored to DP. By tuning Mistral-7B, Llama 3-8B, and OpenOrca-Platypus2-13B, our models, namely, Jellyfish-7B/8B/13B, deliver competitiveness compared to GPT-3.5/4 models and strong generalizability to unseen tasks while barely compromising the base models' abilities in NLP tasks. Meanwhile, Jellyfish offers enhanced reasoning capabilities compared to GPT-3.5. Our models and instruction dataset are publicly available.",
@@ -940,7 +978,7 @@
       "type": "conference",
       "tags": [
         "Retrieval & RAG",
-        "LLM Training"
+        "Training"
       ],
       "doi": "10.18653/v1/2023.findings-emnlp.784",
       "abstract": "Retrieval-augmented generation models augment knowledge encoded in a language model by providing additional relevant external knowledge (context) during generation. Although it has been shown that the quantity and quality of context impact the performance of retrieval-augmented generation models during inference, limited research explores how these characteristics affect model training. This paper explores how context quantity and quality during model training affect the performance of Fusion-in-Decoder (FiD), the state-of-the-art retrieval-augmented generation model, in extractive open-domain question answering tasks. Experimental results suggest that FiD models overfit to context quality during training and show suboptimal performance when evaluated on different context quality. Through the experimental results, we also reveal FiD models trained with different context quality have different cross-attention distribution patterns. Specifically, as context quality during training increases, FiD models tend to attend more uniformly to each passage in context. Finally, based on these observations, we propose a method to mitigate overfitting to specific context quality by introducing bias to the cross-attention distribution, which we demonstrate to be effective in improving the performance of FiD models on different context quality.",
